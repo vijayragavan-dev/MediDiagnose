@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Medical Diagnosis</title>
+    <link rel="shortcut icon" href="Image 2025-06-25 at 12.14.17_e9a87168.jpg" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+        .symptom-chip {
+            transition: all 0.3s ease;
+        }
+        .symptom-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen bg-gray-50">
+        <header class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-heartbeat text-3xl text-blue-500"></i>
+                    <h1 class="text-2xl font-bold text-gray-800">MediDiagnose</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="about MediDiagnose.html" class="text-black-600 hover:text-blue-500">About</a>
+                    <a href="Privacy Policy.html" class="text-black-600 hover:text-blue-500">Privacy Policy </a>
+                    <a href="FAQs.html" class="text-black-600 hover:text-blue-500">FAQs</a>
+                    <a href="Help.html" class="text-black-600 hover:text-blue-500">Help</a>
+                </nav>
+                <button class="md:hidden text-gray-500">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden md:max-w-4xl mx-auto">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8 bg-gradient-to-br from-blue-50 to-indigo-50">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Patient Symptoms Analysis</h2>
+                        
+                        <div class="mb-6">
+                            <label for="patient-name" class="block text-sm font-medium text-gray-700 mb-1">Patient Name</label>
+                            <input type="text" id="patient-name" 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" 
+                                   placeholder="Enter your name">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Select Symptoms</label>
+                            <div class="grid grid-cols-2 gap-2 mb-4">
+                                <button class="symptom-btn py-2 px-3 bg-blue-100 text-blue-800 rounded-full text-sm font-medium hover:bg-blue-200 transition" data-symptom="fever">
+                                    <i class="fas fa-temperature-high mr-1"></i> Fever
+                                </button>
+                                <button class="symptom-btn py-2 px-3 bg-blue-100 text-blue-800 rounded-full text-sm font-medium hover:bg-blue-200 transition" data-symptom="cough">
+                                    <i class="fas fa-lungs mr-1"></i> Cough
+                                </button>
+                                <button class="symptom-btn py-2 px-3 bg-blue-100 text-blue-800 rounded-full text-sm font-medium hover:bg-blue-200 transition" data-symptom="headache">
+                                    <i class="fas fa-head-side-virus mr-1"></i> Headache
+                                </button>
+                                <button class="symptom-btn py-2 px-3 bg-blue-100 text-blue-800 rounded-full text-sm font-medium hover:bg-blue-200 transition" data-symptom="nausea">
+                                    <i class="fas fa-stomach mr-1"></i> Nausea
+                                </button>
+                                <button class="symptom-btn py-2 px-3 bg-blue-100 text-blue-800 rounded-full text-sm font-medium hover:bg-blue-200 transition" data-symptom="fatigue">
+                                    <i class="fas fa-bed mr-1"></i> Fatigue
+                                </button>
+                                <button class="symptom-btn py-2 px-3 bg-blue-100 text-blue-800 rounded-full text-sm font-medium hover:bg-blue-200 transition" data-symptom="shortness-breath">
+                                    <i class="fas fa-wind mr-1"></i> Shortness of Breath
+                                </button>
+                                
+                            </div>
+                            
+                            <div id="custom-symptom" class="mb-4">
+                                <label for="other-symptom" class="block text-sm font-medium text-gray-700 mb-1">Other Symptom</label>
+                                <div class="flex">
+                                    <input type="text" id="other-symptom" 
+                                           class="flex-1 px-4 py-2 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" 
+                                           placeholder="Describe your symptom">
+                                    <button id="add-symptom-btn" class="bg-blue-500 text-white px-4 py-2 rounded-r-lg hover:bg-blue-600 transition">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="selected-symptoms" class="flex flex-wrap gap-2 mb-6">
+                                <!-- Selected symptoms will appear here -->
+                            </div>
+                            
+                            <button id="analyze-btn" class="w-full bg-blue-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-600 transition flex items-center justify-center pulse-animation">
+                                <i class="fas fa-stethoscope mr-2"></i> Analyze Symptoms
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 p-8 bg-white">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user-md text-3xl text-blue-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Dr.M Kavin</h3>
+                            <p class="text-gray-600">General Practitioner</p>
+                        </div>
+                        
+                        <div id="diagnosis-container" class="hidden">
+                            <div class="mb-6">
+                                <h4 class="text-lg font-semibold text-gray-800 mb-3">Patient Information</h4>
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p id="patient-info"class="text-gray-700"></p>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-semibold text-gray-800 mb-3">Recommended Tests</h4>
+                                <div id="recommended-tests" class="space-y-3">
+                                    <!-- Test recommendations will appear here -->
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-lg font-semibold text-gray-800 mb-3">Next Steps</h4>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                        <span>Schedule an appointment with your primary care physician</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-pills text-blue-500 mt-1 mr-2"></i>
+                                        <span>Get adequate rest and stay hydrated</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-phone-alt text-purple-500 mt-1 mr-2"></i>
+                                        <span>Contact emergency services if symptoms worsen</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <button id="new-diagnosis-btn" class="w-full border border-blue-500 text-blue-500 py-2 px-4 rounded-lg font-medium hover:bg-blue-50 transition">
+                                Start New Diagnosis
+                            </button>
+                        </div>
+                        
+                        <div id="welcome-message" class="flex flex-col items-center justify-center h-full">
+                            <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-heartbeat text-4xl text-blue-500"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Welcome to Smart Diagnosis</h3>
+                            <p class="text-gray-600 text-center mb-6">
+                                Describe your symptoms to get personalized test recommendations from our virtual doctor.
+                            </p>
+                            <div class="animate-bounce text-blue-500">
+                                <i class="fas fa-arrow-down text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="bg-white border-t border-gray-200 mt-12">
+            <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+                <p class="text-center text-gray-500 text-sm">
+                    &copy; 2025 MediDiagnose. All rights reserved.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const symptomBtns = document.querySelectorAll('.symptom-btn');
+            const addSymptomBtn = document.getElementById('add-symptom-btn');
+            const otherSymptomInput = document.getElementById('other-symptom');
+            const selectedSymptomsContainer = document.getElementById('selected-symptoms');
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const patientNameInput = document.getElementById('patient-name');
+            const diagnosisContainer = document.getElementById('diagnosis-container');
+            const welcomeMessage = document.getElementById('welcome-message');
+            const patientInfo = document.getElementById('patient-info');
+            const recommendedTests = document.getElementById('recommended-tests');
+            const newDiagnosisBtn = document.getElementById('new-diagnosis-btn');
+            
+            let selectedSymptoms = [];
+            
+            // Add predefined symptoms
+            symptomBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const symptom = this.getAttribute('data-symptom');
+                    if (!selectedSymptoms.includes(symptom)) {
+                        selectedSymptoms.push(symptom);
+                        updateSelectedSymptoms();
+                    }
+                });
+            });
+            
+            // Add custom symptom
+            addSymptomBtn.addEventListener('click', function() {
+                const symptom = otherSymptomInput.value.trim();
+                if (symptom && !selectedSymptoms.includes(symptom)) {
+                    selectedSymptoms.push(symptom);
+                    otherSymptomInput.value = '';
+                    updateSelectedSymptoms();
+                }
+            });
+            
+            // Analyze symptoms
+            analyzeBtn.addEventListener('click', async function() {
+                const patientName = patientNameInput.value.trim() || 'Patient';
+                
+                if (selectedSymptoms.length === 0) {
+                    alert('Please select at least one symptom');
+                    return;
+                }
+                
+                try {
+                    const response = await fetch('http://localhost:3000/analyze', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            patientName: patientName,
+                            symptoms: selectedSymptoms
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    
+                    const data = await response.json();
+                    displayResults(patientName, data.tests);
+                } catch (error) {
+                    console.error('Error:', error);
+                    // Fallback to client-side analysis if API fails
+                    const tests = analyzeSymptomsLocally(selectedSymptoms);
+                    displayResults(patientName, tests);
+                }
+            });
+            
+            // New diagnosis
+            newDiagnosisBtn.addEventListener('click', function() {
+                selectedSymptoms = [];
+                selectedSymptomsContainer.innerHTML = '';
+                patientNameInput.value = '';
+                diagnosisContainer.classList.add('hidden');
+                welcomeMessage.classList.remove('hidden');
+            });
+            
+            function updateSelectedSymptoms() {
+                selectedSymptomsContainer.innerHTML = '';
+                selectedSymptoms.forEach(symptom => {
+                    const chip = document.createElement('div');
+                    chip.className = 'symptom-chip bg-blue-100 text-blue-800 py-1 px-3 rounded-full text-sm font-medium flex items-center';
+                    chip.innerHTML = `
+                        <span>${symptom}</span>
+                        <button class="ml-2 text-blue-600 hover:text-blue-800 remove-symptom" data-symptom="${symptom}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    selectedSymptomsContainer.appendChild(chip);
+                });
+                
+                // Add event listeners to remove buttons
+                document.querySelectorAll('.remove-symptom').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const symptom = this.getAttribute('data-symptom');
+                        selectedSymptoms = selectedSymptoms.filter(s => s !== symptom);
+                        updateSelectedSymptoms();
+                    });
+                });
+            }
+            
+            function displayResults(name, tests) {
+                welcomeMessage.classList.add('hidden');
+                diagnosisContainer.classList.remove('hidden');
+                
+                patientInfo.innerHTML = `Name: ${name}<br>Symptoms: ${selectedSymptoms.join(', ')}`;
+
+                
+                recommendedTests.innerHTML = '';
+                if (tests.length === 0) {
+                    const noTests = document.createElement('div');
+                    noTests.className = 'bg-yellow-50 text-yellow-800 p-3 rounded-lg';
+                    noTests.textContent = 'No specific tests recommended based on current symptoms.';
+                    recommendedTests.appendChild(noTests);
+                } else {
+                    tests.forEach(test => {
+                        const testElement = document.createElement('div');
+                        testElement.className = 'bg-green-50 text-green-800 p-3 rounded-lg flex items-start';
+                        testElement.innerHTML = `
+                            <i class="fas fa-flask text-green-500 mt-1 mr-2"></i>
+                            <span>${test}</span>
+                        `;
+                        recommendedTests.appendChild(testElement);
+                    });
+                }
+            }
+            
+            function analyzeSymptomsLocally(symptoms) {
+                const testMap = {
+                    'fever': 'Blood Test',
+                    'cough': 'Chest X-Ray',
+                    'headache': 'CT Scan',
+                    'nausea': 'Ultrasound',
+                    'fatigue': 'Thyroid Function Test',
+                    'shortness-breath': 'Pulmonary Function Test',
+                    'stomach pain': 'X-rays'
+                };
+                
+                const tests = [];
+                symptoms.forEach(symptom => {
+                    if (testMap[symptom] && !tests.includes(testMap[symptom])) {
+                        tests.push(testMap[symptom]);
+                    }
+                });
+                
+                return tests;
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
